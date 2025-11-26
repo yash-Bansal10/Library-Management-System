@@ -1,0 +1,51 @@
+Simplified JSP Project Deployment Guide (Tomcat)
+
+This guide outlines the steps for deploying your project directly into the Tomcat server's webapps folder, using only JSPs and the MySQL Connector JAR.
+
+1. Prerequisites
+
+MySQL Database: Ensure you have run the library_db_setup.sql script to create the library_management database.
+
+Tomcat Server: Ensure Apache Tomcat is installed and running.
+
+MySQL Connector JAR: You MUST have the MySQL JDBC Connector JAR file.
+
+Download: Get the mysql-connector-java-X.X.X.jar file from the official MySQL website or a reliable repository.
+
+2. Project Structure Setup
+
+You will create a folder for your web application inside Tomcat's deployment directory.
+
+Navigate to Tomcat: Go to your Tomcat installation directory (e.g., C:\Program Files\Apache Software Foundation\Tomcat 10.1\).
+
+Create Webapp Folder: Navigate to the webapps folder and create a new directory named LMS.
+
+.../tomcat/webapps/
+└── LMS/  <-- THIS IS YOUR WEBAPP FOLDER
+    ├── login.jsp
+    ├── register.jsp
+    ├── dashboard.jsp
+    ├── logout.jsp
+    └── WEB-INF/ <-- REQUIRED for libraries and configuration
+        └── lib/ <-- REQUIRED for JAR files
+
+
+Place JSP Files: Put login.jsp, register.jsp, dashboard.jsp, and logout.jsp directly into the LMS folder.
+
+Place JDBC JAR:
+
+Create the required WEB-INF/ and lib/ subfolders inside LMS.
+
+Place the mysql-connector-java-X.X.X.jar file inside the LMS/WEB-INF/lib/ folder.
+
+3. Running the Application
+
+Start Tomcat: Start your Tomcat server.
+
+Access: Open your web browser and navigate to the following URL:
+
+http://localhost:8080/LMS/login.jsp
+
+(Note: The port 8080 may vary based on your Tomcat configuration.)
+
+You can now use the admin/admin123 or testuser/password credentials (from the SQL script) to log in and see the books listed on the dashboard!

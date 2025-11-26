@@ -1,0 +1,17 @@
+*.class
+
+# Ignore files in the WEB-INF/lib directory (like the MySQL Connector)
+# The JDBC connector should generally be mentioned in the README for others to download/install.
+WEB-INF/lib/*.jar
+
+# Ignore configuration files if using an IDE like IntelliJ or Eclipse
+.idea/
+.settings/
+*.iml
+*.ipr
+*.iws
+
+# Ignore Tomcat temporary files
+# Tomcat often creates work folders and logs inside the webapp if you run it
+work/
+logs/
